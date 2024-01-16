@@ -4,11 +4,30 @@ As alluded to above, I had been utilizing Windows File Explorer, and that in a v
 
 My first thought was to use [[Get-ChildItem|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem]] by piping it into a suitable [[where|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/where-object]] clause. I tried it a few times, but it was unwieldy at best. I then considered making a script that I could add to my profile, but that doesn't have the convenience of a cmdlet and so, I decided upon that tack.  
 
-While I did my best to ensure that anyone familiar with [[Get-ChildItem|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem]] would be able to use its [[Get-Match]] analog in these utilities, it is not a replacement for [[Get-ChildItem|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem]]. The biggest difference is that [[Get-Match]] is designed to work exclusively with the FileSystem provider, whereas [[Get-ChildItem|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem]] can be used with a variety of [[providers|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_providers]]. Additionally, there are certain aspects of [[Get-ChildItem|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem]] which have not been surfaced: of course, those which are not supported by the FileSystem have not been surfaced, others, such as Exclude/Include have not been included because considering that [[Get-Match]] supports regular expressions, I determined that they were neither necessary nor helpful, and some, such as [[Filter|Why-is--Filter-Not-Surfaced?]] have been excluded because they didn't meet the necessary objectives for this [[Get-Match]].  
+While I did my best to ensure that anyone familiar with [[Get-ChildItem|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem]] would be able to use its [[Get-Match]] analog in these utilities, it is not a replacement for [[Get-ChildItem|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem]]. The biggest difference is that [[Get-Match]] is designed to work exclusively with the FileSystem provider, whereas [[Get-ChildItem|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem]] can be used with a variety of [[providers|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_providers]]. Additionally, there are certain aspects of [[Get-ChildItem|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem]] which have not been surfaced: of course, those which are not supported by the FileSystem have not been surfaced, others, such as Exclude/Include have not been included because considering that [[Get-Match]] supports regular expressions, I determined that they were neither necessary nor helpful, and some, such as [[Filter|Why-is-‐Filter-Not-Surfaced?]] have been excluded because they didn't meet the necessary objectives for [[Get-Match]].  
+
+The initial objectives were:
+* regular expression support
+* support for finding matching files and directories
+* support for finding only matching files
+* support for finding only matching directories
+* support for specifying separate matching criteria for both directories and files so that only when both match will it be considered an overall match
+* support for bridging contexts: matches can span directory segments and file names
+* recursive search enabled by default
+* support for all applicable parameters offered by [[Get-ChildItem|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem]]
+
+Later, upon extended use of [[Get-Match]], the following objectives were added:
+* given `n` search terms, automatically create a regex comprised of all permutations of those terms
+  * e.g. if the search terms `beethoven,sonata` were given, the regular expression `(?:beethoven.*sonata)|(?:sonata.*beethoven)` will be generated
+  * e.g. if the search terms `mozart,symph,hogwood` were given, the regular expression `(?:mozart.*symph.*hogwood)|(?:symph.*mozart.*hogwood)|(?:hogwood.*mozart.*symph)|(?:mozart.*hogwood.*symph)|(?:symph.*hogwood.*mozart)|(?:hogwood.*symph.*mozart)` will be generated
+* skip (suppress the output of) empty directories by default
+* the ability to replace user-specified strings with configurable variants in the regular expression
+  * e.g. if the user wanted to have `o` matched by it and any of the following accented variants `ó, ò, ö, õ`, within the search term `'Jeno Jando'`, then the regular expression `jen[oóòöõ] jand[oóòöõ]` will be generated and all of the following would be matched  
+    Jenő Jandó  
+    Jeno Jandó  
+    Jenő Jando  
+    Jeno Jando  
+* the ability to save all possible configurations in a configuration file, with each 'canned' query given a unique name that can be referenced as an argument to [[Get-Match]]
+* the ability to override any canned arguments via a command line override
 
 
-
-
-
-
-First and foremost, Get-Match is not a replacement for [[Get-ChildItem|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem]]. It
