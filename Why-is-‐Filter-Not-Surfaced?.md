@@ -1,4 +1,4 @@
-Why wasn't the [[-Filter|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem#-filter]] parameter of [[Get-ChildItem|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem]] surfaced in the [[Get-Match]] cmdlet?  
+Why wasn't the [[-Filter|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem#-filter]] parameter of [[Get-ChildItem|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem]] surfaced in the [[Get–Match]] cmdlet?  
 
 Initially, I wanted to have this parameter surfaced and had done so initially because whenever one can hand off work to a provider (especially one as highly-optimized as a file system provider), it is typically better to do so. However, through experience in using it along with a variety of experiments run on Powershell 7.3.10 Core, I determined that it did not achieve what I needed. Consider:  
 
