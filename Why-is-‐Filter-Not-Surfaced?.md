@@ -36,6 +36,7 @@ Calling `Get-ChildItem`, which directories and files does it match if our curren
 * Will it match a file with the path      '.\Testing\FooBar.txt'?
   * Yes
   * Leaf file elements of an immediate descendant can be matched
+  * The '*' wild card works properly
 * Will it match a file with the path      '.\Testing\FooSomethingBar.txt'?
   * Yes
   * Match is on the leaf file element
@@ -55,7 +56,7 @@ Calling `Get-ChildItem`, which directories and files does it match if our curren
 
 Hence, it appears that the [[-Filter|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem#-filter]] parameter of [[Get-ChildItem|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem]] parameter is pretty limited in its utility.  
 
-It will only match file names that match the pattern or directory segments that match the pattern.  
+The specified pattern only matches on either the file name or directory segment.  
 
 It does not bridge directory segments, nor will it bridge directory to file name.  
 
@@ -63,4 +64,7 @@ Hence, it looks as though [[-Filter|https://learn.microsoft.com/en-us/powershell
 * In the case of directories, the last segment
 * In the case of files, the file name
 
-Per all of the above, I decided not to surface the [[-Filter|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem#-filter]] parameter of [[Get-ChildItem|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem]].  
+Per all of the above, I decided not to surface the [[-Filter|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem#-filter]] parameter of [[Get-ChildItem|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem]].
+
+A sample directory and file structure which can be used to validate the above can be downloaded [here](https://github.com/anongitmous/PSFileUtils/files/13944029/Testing.zip).  
+  
